@@ -12,7 +12,7 @@ Wardlab is the defense layer that moves at agent speed:
 
 Built for Solana's Request for Startups: *Security for the agentic age*.
 
-Website: https://wardlab.lol · Code: https://github.com/ward-labs-core/wardlab · X: [@wardsol](https://x.com/wardsol)
+Website: https://wardlab.lol · Code: https://github.com/ward-labs-core/wardlab · X: [@Wardlab_](https://x.com/Wardlab_)
 
 ---
 
