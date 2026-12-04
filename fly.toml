@@ -11,6 +11,14 @@ primary_region = "iad"
   auto_stop_machines = "off"   # must stay up to receive Helius webhooks
   min_machines_running = 1
 
+  # Fly marks the machine unhealthy (and holds deploys) when /health stops answering.
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
 [[mounts]]
   source = "ward_data"
   destination = "/data"

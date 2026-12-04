@@ -34,18 +34,28 @@ const safeEq = (a: string, b: string) => {
 // Process sequentially so the drain window sees transactions in order.
 let queue: Promise<unknown> = Promise.resolve();
 
+// Delivery stats since this process started, shown on /health, so a stalled webhook is visible.
+const deliveries = { started: new Date().toISOString(), webhooks: 0, txs: 0, failed: 0, lastAt: null as string | null, lastTxAt: null as string | null };
+
 app.post("/webhook", (req, res) => {
   if (!WEBHOOK_SECRET || !safeEq(req.get("authorization") ?? "", WEBHOOK_SECRET)) {
     return res.status(401).json({ error: "unauthorized" });
   }
   const txs: EnhancedTx[] = Array.isArray(req.body) ? req.body : [req.body];
   res.json({ ok: true, received: txs.length }); // ack fast; Helius retries slow endpoints
+  deliveries.webhooks++;
+  deliveries.txs += txs.length;
+  deliveries.lastAt = new Date().toISOString();
+  const newest = Math.max(...txs.map((t) => t?.timestamp ?? 0));
+  if (newest > 0) deliveries.lastTxAt = new Date(newest * 1000).toISOString();
+  console.log(`[webhook] received ${txs.length} tx${txs.length === 1 ? "" : "s"}: ${txs.map((t) => t?.signature?.slice(0, 8)).join(", ")}`);
   const ordered = [...txs].sort((a, b) => a.timestamp - b.timestamp);
   queue = queue.then(async () => {
     for (const tx of ordered) {
       try {
         await processTx(tx, { ctx, store });
       } catch (e) {
+        deliveries.failed++;
         console.error("[webhook] failed on", tx?.signature, e);
       }
     }
@@ -151,7 +161,7 @@ const requireToken: express.RequestHandler = (req, res, next) => {
 };
 
 app.get("/api/alerts", requireToken, (_req, res) => res.json({ project: config.project, watch: config.watch, alerts: store.list() }));
-app.get("/health", (_req, res) => res.json({ ok: true, watching: config.watch.length }));
+app.get("/health", (_req, res) => res.json({ ok: true, watching: config.watch.length, deliveries }));
 
 app.get("/", requireToken, (_req, res) => res.type("html").send(dashboardHtml));
 
