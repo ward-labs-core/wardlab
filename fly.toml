@@ -1,0 +1,19 @@
+# Wardlab API (webhooks, /v1/check, public audit + firewall demo). The site is a Cloudflare Worker (website/).
+# Secrets: fly secrets set HELIUS_API_KEY=… WEBHOOK_SECRET=… CHECK_API_KEY=… DASHBOARD_TOKEN=… WARD_CONFIG_JSON='…' PUBLIC_URL=https://wardlab-api.fly.dev
+app = "wardlab-api"
+primary_region = "iad"
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"   # must stay up to receive Helius webhooks
+  min_machines_running = 1
+
+[[mounts]]
+  source = "ward_data"
+  destination = "/data"
+
+[[vm]]
+  memory = "512mb"

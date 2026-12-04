@@ -1,0 +1,6 @@
+{
+  "_comment": "Addresses the fund tracer should flag and stop at (exchange deposit/hot wallets, bridges, mixers). Add ones you've verified yourself, e.g. from Solscan/Arkham labels.",
+  "addresses": {
+    "REPLACE_WITH_VERIFIED_ADDRESS": "Exchange hot wallet (name)"
+  }
+}

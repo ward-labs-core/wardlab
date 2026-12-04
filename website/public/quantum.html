@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardlab Quantum: what could a quantum attacker take from your Solana keys?</title>
+<meta name="description" content="Free, read-only audit for any Solana wallet, program or token mint. See which keys control your funds, upgrades and supply before post-quantum keys arrive.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wardlab">
+<meta property="og:title" content="Wardlab Quantum: is your Solana key quantum-ready?">
+<meta property="og:description" content="Paste any wallet, program or mint. Free, read-only, no wallet connection.">
+<meta property="og:url" content="https://wardlab.lol/quantum">
+<meta property="og:image" content="https://wardlab.lol/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wardsol">
+<meta name="twitter:title" content="Wardlab Quantum: is your Solana key quantum-ready?">
+<meta name="twitter:description" content="Paste any wallet, program or mint. Free, read-only, no wallet connection.">
+<meta name="twitter:image" content="https://wardlab.lol/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ward.css">
+</head>
+<body>
+<div class="page">
+
+<section style="position:relative;overflow:hidden;padding-bottom:96px">
+<div class="grid-bg" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="glow" aria-hidden="true" style="width:520px;height:520px;right:-140px;top:20px;background:rgba(94,230,255,.14)"></div>
+<div class="wrap" style="padding-top:20px;position:relative;z-index:2">
+<header class="hdr">
+<a class="brand" href="/"><svg width="24" height="24" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 L100 24 V58 C100 84 83 101 60 110 C37 101 20 84 20 58 V24 Z" fill="none" stroke="#5EE6FF" stroke-width="10" stroke-linejoin="round"/><circle cx="60" cy="52" r="11" fill="#EAF6FA"/><path d="M54.5 57 L50 82 H70 L65.5 57 Z" fill="#EAF6FA"/></svg>Wardlab</a>
+<nav class="nav hs" aria-label="Main">
+<a class="nl" href="/firewall">Firewall</a><a class="nl" href="/#platform">Platform</a><a class="nl" href="/#coverage">Coverage</a><a class="nl on" href="/quantum" aria-current="page">Quantum</a><a class="nl" href="/#build">Developers</a><a class="nl" href="/#token">$WARD</a>
+</nav>
+<div style="display:flex;gap:8px;align-items:center">
+<a class="btn b-cy" href="/#access" style="min-height:44px">Get access</a>
+</div>
+</header>
+
+<div style="max-width:860px;padding-top:72px">
+<div class="eyebrow" style="margin-bottom:18px">Wardlab Quantum · free audit</div>
+<h1 class="h1" style="font-size:clamp(42px,5.6vw,78px);margin:0 0 26px">What could a quantum attacker take from your keys?</h1>
+<p class="lead" style="margin:0 0 36px;max-width:680px">Solana is aiming for post-quantum protection on mainnet by 31 March 2027. Until it lands, paste any wallet, program or token mint and see what sits behind a single breakable key.</p>
+
+<form id="f" class="field" autocomplete="off" novalidate>
+<label for="addr" style="position:absolute;left:-9999px">Solana address</label>
+<input id="addr" name="addr" placeholder="Wallet, program or mint address" spellcheck="false" inputmode="text" maxlength="44">
+<button id="go" class="btn b-cy" type="submit" style="min-height:56px;padding:0 28px">Run audit</button>
+</form>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:14px;color:var(--dim)">
+Try: <button class="chip" type="button" data-a="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA">SPL Token program</button><button class="chip" type="button" data-a="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC mint</button>
+</div>
+<p style="font-size:14px;color:var(--dim);margin:18px 0 0">Read-only. No wallet connection, no signature. Addresses aren't stored; results are cached in memory for 10 minutes so repeat checks are quick.</p>
+</div>
+
+<div id="out" aria-live="polite" style="max-width:860px;margin-top:40px"></div>
+</div>
+</section>
+
+<section style="padding:100px 0;background:var(--bg2);border-top:1px solid var(--line)">
+<div class="wrap">
+<h2 class="h2" style="font-size:clamp(32px,4vw,52px);margin:0 0 16px;max-width:760px">What the audit looks at</h2>
+<p class="lead" style="font-size:18px;max-width:700px;margin:0 0 44px">Every Solana address is an Ed25519 public key, and a big enough quantum computer could work out the private key behind any of them. So every key is exposed in the same way. What changes is how much each key controls.</p>
+<div class="grid3">
+<div class="card" style="padding:28px"><div class="k">WALLETS</div><h3 style="font-size:22px;margin:10px 0 8px">What the key holds</h3><p style="margin:0;color:var(--mu)">SOL and tokens behind the key, plus any power to upgrade a program or mint and freeze a token. Those authorities grade critical.</p></div>
+<div class="card" style="padding:28px"><div class="k">PROGRAMS</div><h3 style="font-size:22px;margin:10px 0 8px">Who can change the code</h3><p style="margin:0;color:var(--mu)">Whether upgrades sit with one key, with a multisig, or with nobody because the program is immutable.</p></div>
+<div class="card" style="padding:28px"><div class="k">MINTS</div><h3 style="font-size:22px;margin:10px 0 8px">Who can print or freeze</h3><p style="margin:0;color:var(--mu)">Whether mint and freeze authority are revoked, held by one key, or behind a program-controlled account.</p></div>
+</div>
+
+<div class="card" style="padding:32px;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px">
+<div><div class="k">RIGHT NOW</div><p style="margin:8px 0 0">Solana says assets are safe today against every known attack. The best move now is dropping authorities you don't need: an immutable program or a revoked mint authority has no key left to steal.</p></div>
+<div><div class="k">NEXT IN Wardlab QUANTUM</div><p style="margin:8px 0 0">Quantum-safe agent mandates, where agents run on short-lived keys under rules their owner signed. After that, one-step post-quantum recovery keys for every wallet Wardlab manages, once Solana's recovery program ships.</p></div>
+</div>
+
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:36px">
+<a class="btn b-cy" href="/#access">Guard your team</a>
+</div>
+</div>
+</section>
+
+<footer class="ftr">
+<div class="wrap">
+<span class="brand" style="font-size:18px"><svg width="20" height="20" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 L100 24 V58 C100 84 83 101 60 110 C37 101 20 84 20 58 V24 Z" fill="none" stroke="#5EE6FF" stroke-width="10" stroke-linejoin="round"/><circle cx="60" cy="52" r="11" fill="#EAF6FA"/><path d="M54.5 57 L50 82 H70 L65.5 57 Z" fill="#EAF6FA"/></svg>Wardlab</span>
+<span>© 2026 Wardlab. Independent, not affiliated with or endorsed by the Solana Foundation. Not financial or security advice.</span>
+<span style="display:flex;gap:24px"><a href="https://x.com/wardsol" target="_blank" rel="noopener">X @wardsol</a></span>
+</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById("f"), inp=document.getElementById("addr"), go=document.getElementById("go"), out=document.getElementById("out");
+  var B58=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+  var LABEL={critical:"CRITICAL",high:"HIGH",medium:"MEDIUM",low:"LOW",info:"INFO"};
+  var SUMMARY={
+    critical:"A single key controls something an attacker could abuse at scale.",
+    high:"Meaningful value or power sits behind a single key.",
+    medium:"Some exposure worth reducing before post-quantum keys arrive.",
+    low:"Little sits behind this key.",
+    info:"No key to steal here, or nothing it controls."
+  };
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function short(a){return a.length>12?a.slice(0,4)+"…"+a.slice(-4):a}
+  function card(children){var c=el("div","card res");c.style.padding="32px";children.forEach(function(x){c.appendChild(x)});out.replaceChildren(c);return c}
+  function error(msg){var p=el("p",null,msg);p.style.cssText="margin:0;color:var(--bad)";card([p])}
+
+  function render(data){
+    var r=data.report, kids=[];
+    var top=el("div");top.style.cssText="display:flex;align-items:center;gap:14px;flex-wrap:wrap";
+    top.appendChild(el("span","grade g-"+r.exposure,LABEL[r.exposure]||r.exposure));
+    var who=el("span","m",short(r.address));who.style.cssText="font-size:15px;color:var(--mu)";top.appendChild(who);
+    var kind=r.role==="program"?"Program":r.role==="mint"?"Token mint":"Wallet · "+(r.keyType==="ed25519"?"Ed25519 key":"no private key");
+    var k=el("span",null,kind);k.style.cssText="font-size:15px;color:var(--dim)";top.appendChild(k);
+    kids.push(top);
+    var s=el("p",null,SUMMARY[r.exposure]||"");s.style.cssText="font-size:22px;letter-spacing:-0.02em;margin:18px 0 0;line-height:1.35";kids.push(s);
+    if(r.role==="wallet"){var bal=el("p",null,(Math.round(r.sol*1e4)/1e4).toLocaleString("en-US")+" SOL · "+r.tokenAccounts+" token holding"+(r.tokenAccounts===1?"":"s"));bal.style.cssText="margin:8px 0 0;color:var(--mu)";kids.push(bal)}
+
+    kids.push(el("h3",null,"Findings"));
+    var fl=el("ul","fl");
+    r.findings.forEach(function(x){var li=el("li");li.appendChild(el("span","grade g-"+x.exposure,LABEL[x.exposure]));var b=el("div");b.appendChild(el("div","t",x.title));b.appendChild(el("div","d",x.detail));li.appendChild(b);fl.appendChild(li)});
+    kids.push(fl);
+    if(r.actions.length){kids.push(el("h3",null,"What to do"));var ol=el("ol","al");r.actions.forEach(function(a){ol.appendChild(el("li",null,a))});kids.push(ol)}
+    if(r.role==="wallet"&&r.keyType==="ed25519"){var tip=el("p",null,"To check whether this wallet controls a token's supply, paste that token's mint address. Program upgrade rights are already included above.");tip.style.cssText="margin:20px 0 0;font-size:14px;color:var(--dim)";kids.push(tip)}
+    if(r.incomplete.length){kids.push(el("h3",null,"Not checked"));var nc=el("p",null,"Some checks couldn't run this time, so this result may be incomplete. Try again in a few minutes.");nc.style.cssText="margin:0;color:var(--warn)";kids.push(nc)}
+
+    var row=el("div");row.style.cssText="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px";
+    var txt="Ran the free Wardlab Quantum audit on my Solana "+(r.role==="wallet"?"wallet":r.role==="program"?"program":"token")+": "+(LABEL[r.exposure]||"")+" exposure. Check what a quantum attacker could take from yours:";
+    var share=el("a","btn b-out","Share on X");share.href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://wardlab.lol/quantum")+"&via=wardsol";share.target="_blank";share.rel="noopener";
+    var again=el("button","btn b-cy","Audit another address");again.type="button";again.onclick=function(){inp.value="";inp.focus();window.scrollTo({top:0,behavior:"smooth"})};
+    row.appendChild(share);row.appendChild(again);kids.push(row);
+    card(kids);
+  }
+
+  function run(a){
+    a=(a||"").trim();
+    if(!B58.test(a)){error("That doesn't look like a Solana address. Paste a wallet, program or mint address.");return}
+    go.disabled=true;go.replaceChildren(el("span","spin"),document.createTextNode("Auditing"));
+    var p=el("p",null,"Checking on-chain authorities. This takes a few seconds.");p.style.cssText="margin:0;color:var(--mu)";card([p]);
+    fetch("/api/quantum-audit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({address:a})})
+      .then(function(res){return res.json().catch(function(){return {error:"Unexpected response. Try again."}}).then(function(d){return {ok:res.ok,d:d}})})
+      .then(function(x){if(!x.ok||!x.d.report){error(x.d.error||"The audit failed. Try again.");return}render(x.d)})
+      .catch(function(){error("Couldn't reach Wardlab. Check your connection and try again.")})
+      .finally(function(){go.disabled=false;go.textContent="Run audit"});
+  }
+  f.addEventListener("submit",function(e){e.preventDefault();run(inp.value)});
+  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){inp.value=c.getAttribute("data-a");run(inp.value)})});
+})();
+</script>
+</body>
+</html>

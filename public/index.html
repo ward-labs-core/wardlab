@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wardlab dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Crect width=%27120%27 height=%27120%27 rx=%2726%27 fill=%27%230B1220%27/%3E%3Cpath d=%27M60 12 L98 26 V58 C98 84 82 100 60 109 C38 100 22 84 22 58 V26 Z%27 fill=%27none%27 stroke=%27%235EE6FF%27 stroke-width=%2710%27/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0B1220; --panel:#121C30; --line:#23314A; --text:#EAF6FA; --muted:#8AA0B8;
+          --low:#45E0A0; --medium:#5EE6FF; --high:#FFC15E; --critical:#FF5C7A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:18px 24px; border-bottom:1px solid var(--line); }
+  h1 { font-size:18px; margin:0; letter-spacing:.02em; }
+  h1 span { color:var(--muted); font-weight:400; }
+  .live { color:var(--muted); font-size:12px; } .live::before { content:"●"; color:var(--low); margin-right:6px; }
+  main { display:grid; grid-template-columns: 280px 1fr; gap:24px; padding:24px; max-width:1200px; margin:0 auto; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 12px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:24px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .stat b { display:block; font-size:22px; font-variant-numeric: tabular-nums; }
+  .stat small { color:var(--muted); }
+  .watch { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:8px; }
+  .watch .kind { color:var(--muted); font-size:12px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; color:var(--muted); }
+  .alert { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--sev); border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+  .alert header { all:unset; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .sev { color:var(--sev); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .when { color:var(--muted); font-size:12px; margin-left:auto; }
+  .alert ul { margin:8px 0; padding-left:18px; }
+  .alert p { margin:8px 0; }
+  .actions { color:var(--muted); }
+  .trace { margin-top:8px; font-size:12px; color:var(--muted); }
+  .trace .lbl { color:var(--critical); }
+  a { color:#5EE6FF; text-decoration:none; } a:hover { text-decoration:underline; }
+  .empty { color:var(--muted); padding:40px; text-align:center; border:1px dashed var(--line); border-radius:8px; }
+  .ai { font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><svg width="18" height="18" viewBox="0 0 120 120" style="vertical-align:-3px;margin-right:8px"><path d="M60 10 L100 24 V58 C100 84 83 101 60 110 C37 101 20 84 20 58 V24 Z" fill="none" stroke="#5EE6FF" stroke-width="12" stroke-linejoin="round"/></svg>Wardlab <span id="project"></span></h1>
+  <div class="live" id="updated">Live</div>
+</header>
+<main>
+  <aside>
+    <div class="stats">
+      <div class="stat"><b id="s-critical">0</b><small>Critical (24h)</small></div>
+      <div class="stat"><b id="s-total">0</b><small>Alerts (24h)</small></div>
+    </div>
+    <h2>Watching</h2>
+    <div id="watch"></div>
+  </aside>
+  <section>
+    <h2>Incident timeline</h2>
+    <div id="alerts"></div>
+  </section>
+</main>
+<script>
+  const token = new URLSearchParams(location.search).get("token") || "";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const short = (a) => (a && a.length > 12 ? a.slice(0,4) + "…" + a.slice(-4) : a);
+  const ago = (ts) => { const s = Date.now()/1000 - ts; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s/60)+"m ago"; if (s < 86400) return Math.floor(s/3600)+"h ago"; return new Date(ts*1000).toLocaleString(); };
+
+  async function load() {
+    const res = await fetch("/api/alerts" + (token ? "?token=" + encodeURIComponent(token) : ""));
+    if (!res.ok) { document.getElementById("alerts").innerHTML = '<div class="empty">Not authorized. Add ?token=… to the URL.</div>'; return; }
+    const { project, watch, alerts } = await res.json();
+    document.getElementById("project").textContent = "· " + project;
+
+    document.getElementById("watch").innerHTML = watch.map((w) =>
+      `<div class="watch"><div>${esc(w.label)}</div><div class="kind">${esc(w.kind)} · <a href="https://solscan.io/account/${esc(w.address)}" target="_blank" rel="noopener"><code>${esc(short(w.address))}</code></a></div></div>`
+    ).join("");
+
+    const dayAgo = Date.now()/1000 - 86400;
+    const recent = alerts.filter((a) => a.timestamp >= dayAgo);
+    document.getElementById("s-total").textContent = recent.length;
+    document.getElementById("s-critical").textContent = recent.filter((a) => a.triage.severity === "critical").length;
+
+    document.getElementById("alerts").innerHTML = alerts.length ? alerts.map((a) => `
+      <article class="alert" style="--sev: var(--${esc(a.triage.severity)})">
+        <header>
+          <span class="sev">${esc(a.triage.severity)}</span>
+          <strong>${esc(a.findings[0].title)}</strong>
+          ${a.triage.source === "ai" ? '<span class="ai">AI triage</span>' : ""}
+          <span class="when">${esc(ago(a.timestamp))}</span>
+        </header>
+        ${a.findings.length > 1 ? `<ul>${a.findings.map((f) => `<li>${esc(f.title)} <code>(${esc(f.watched)})</code></li>`).join("")}</ul>` : ""}
+        <p>${esc(a.triage.summary)}</p>
+        ${a.triage.actions.length ? `<p class="actions">Next: ${a.triage.actions.map(esc).join(" · ")}</p>` : ""}
+        ${a.trace && a.trace.length ? `<div class="trace">Trace: ${a.trace.map((h) => `${esc(short(h.from))} → ${esc(short(h.to))} (${esc(h.amount)})${h.label ? ` <span class="lbl">${esc(h.label)}</span>` : ""}`).join("<br>")}</div>` : ""}
+        <div class="trace"><a href="https://solscan.io/tx/${esc(a.signature)}" target="_blank" rel="noopener">View transaction ↗</a></div>
+      </article>`).join("") : '<div class="empty">No alerts yet. All quiet.</div>';
+
+    document.getElementById("updated").textContent = "Live · updated " + new Date().toLocaleTimeString();
+  }
+  load(); setInterval(load, 10000);
+</script>
+</body>
+</html>

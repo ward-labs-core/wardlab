@@ -1,0 +1,53 @@
+{
+  "project": "My Solana Project",
+  "watch": [
+    {
+      "label": "Treasury",
+      "address": "REPLACE_WITH_TREASURY_ADDRESS",
+      "kind": "treasury",
+      "maxSolPerTx": 25,
+      "maxTokenPerTx": {
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 10000
+      },
+      "drain": {
+        "windowMinutes": 10,
+        "maxSol": 50,
+        "maxTxs": 5
+      },
+      "allowlist": []
+    },
+    {
+      "label": "Main program",
+      "address": "REPLACE_WITH_PROGRAM_ID",
+      "kind": "program"
+    },
+    {
+      "label": "Upgrade authority",
+      "address": "REPLACE_WITH_UPGRADE_AUTHORITY",
+      "kind": "authority"
+    },
+    {
+      "label": "Squads multisig",
+      "address": "REPLACE_WITH_SQUADS_MULTISIG_PDA",
+      "kind": "multisig"
+    },
+    {
+      "label": "Token mint",
+      "address": "REPLACE_WITH_TOKEN_MINT",
+      "kind": "mint"
+    },
+    {
+      "label": "Trading agent",
+      "address": "REPLACE_WITH_AGENT_WALLET",
+      "kind": "agent",
+      "allowlist": [
+        "REPLACE_WITH_EXPECTED_COUNTERPARTY"
+      ],
+      "drain": {
+        "windowMinutes": 5,
+        "maxSol": 10,
+        "maxTxs": 20
+      }
+    }
+  ]
+}

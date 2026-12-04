@@ -1,0 +1,14 @@
+{
+  // Cloudflare deploys this as the "wardlab" Worker on wardlab.lol.
+  // Static files come from ./public; only /api/* runs the Worker script, which forwards to the Wardlab API on Fly.
+  "name": "wardlab",
+  "compatibility_date": "2026-12-01",
+  "main": "./src/worker.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "vars": { "WARD_API_ORIGIN": "https://wardlab-api.fly.dev" },
+  "routes": [
+    { "pattern": "wardlab.lol", "custom_domain": true },
+    { "pattern": "www.wardlab.lol", "custom_domain": true }
+  ],
+  "workers_dev": false
+}
