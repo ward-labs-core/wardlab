@@ -65,6 +65,18 @@ export const scenarios = {
 
   surpriseMint: () => tx({ instructions: [ix(PROGRAMS.SPL_TOKEN, [A.mint, addr(), A.authority], Uint8Array.from([7, 0, 0, 0, 0, 0, 0, 0, 1]))] }),
 
+  // pump.fun-style launch: the mint is initialised, the whole supply minted to the bonding curve and mint authority revoked
+  tokenLaunch: () => {
+    const curve = addr();
+    return tx({
+      instructions: [
+        ix(PROGRAMS.SPL_TOKEN, [A.mint], Uint8Array.from([20, 6, ...bs58.decode(curve), 0])),
+        ix(PROGRAMS.SPL_TOKEN, [A.mint, addr(), curve], Uint8Array.from([7, 0, 0x10, 0xa5, 0xd4, 0xe8, 0, 0, 0])),
+        ix(PROGRAMS.SPL_TOKEN, [A.mint, curve], Uint8Array.from([6, 0, 0])),
+      ],
+    });
+  },
+
   multisigThreshold: () =>
     tx({ instructions: [ix(PROGRAMS.SQUADS_V4, [A.multisig, addr()], Uint8Array.from([...anchorDiscriminator("multisig_change_threshold"), 1, 0]))] }),
 

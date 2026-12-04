@@ -33,6 +33,10 @@ test("surprise mint on watched mint is critical", () => {
   assert.deepEqual(rules(scenarios.surpriseMint()), ["token-mint:critical"]);
 });
 
+test("a launch that creates the watched mint is one low token-created alert, not a surprise mint", () => {
+  assert.deepEqual(rules(scenarios.tokenLaunch()), ["token-created:low"]);
+});
+
 test("Squads threshold change is critical", () => {
   assert.deepEqual(rules(scenarios.multisigThreshold()), ["multisig-change:critical"]);
 });

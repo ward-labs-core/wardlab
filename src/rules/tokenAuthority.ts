@@ -4,6 +4,8 @@ import type { Rule } from "./index.ts";
 import { PROGRAMS, allInstructions, decodeData, short } from "../solana.ts";
 
 // SPL Token / Token-2022 instruction indexes (1-byte tag)
+const INITIALIZE_MINT = 0;
+const INITIALIZE_MINT2 = 20;
 const APPROVE = 4;
 const SET_AUTHORITY = 6;
 const MINT_TO = 7;
@@ -14,8 +16,26 @@ const AUTHORITY_TYPES = ["mint", "freeze", "account owner", "close account"];
 
 export const tokenAuthorityRule: Rule = (tx, ctx) => {
   const findings: Finding[] = [];
-  for (const ix of allInstructions(tx)) {
-    if (ix.programId !== PROGRAMS.SPL_TOKEN && ix.programId !== PROGRAMS.TOKEN_2022) continue;
+  const ixs = allInstructions(tx).filter((ix) => ix.programId === PROGRAMS.SPL_TOKEN || ix.programId === PROGRAMS.TOKEN_2022);
+  // A watched mint created in this very transaction (a pump.fun launch mints the supply and revokes authority in the
+  // same transaction): report the launch once, and don't flag its first mint or its authority revokes as attacks.
+  const created = new Set<string>();
+  for (const ix of ixs) {
+    const tag = decodeData(ix.data)[0];
+    const mint = ix.accounts[0];
+    if ((tag === INITIALIZE_MINT || tag === INITIALIZE_MINT2) && mint && ctx.byAddress.get(mint)?.kind === "mint") created.add(mint);
+  }
+  for (const mint of created) {
+    const watched = ctx.byAddress.get(mint)!;
+    findings.push({
+      rule: "token-created",
+      severity: "low",
+      title: "Token created",
+      details: `${short(mint)} was created in this transaction. Its first supply and any authority revokes here are part of the launch.`,
+      watched: watched.label,
+    });
+  }
+  for (const ix of ixs) {
     const data = decodeData(ix.data);
     const tag = data[0];
     const acc = ix.accounts;
@@ -39,6 +59,7 @@ export const tokenAuthorityRule: Rule = (tx, ctx) => {
       if (!watched) continue;
       const type = AUTHORITY_TYPES[data[1]] ?? "unknown";
       const hasNew = data[2] === 1 && data.length >= 35;
+      if (!hasNew && created.has(acc[0] ?? "")) continue; // revoked at launch
       const severity: Severity = type === "mint" || type === "account owner" ? "critical" : "high";
       findings.push({
         rule: "token-authority-change",
@@ -52,7 +73,7 @@ export const tokenAuthorityRule: Rule = (tx, ctx) => {
     } else if (tag === MINT_TO || tag === MINT_TO_CHECKED) {
       // [mint, destination, authority]
       const watched = ctx.byAddress.get(acc[0] ?? "") ?? ctx.byAddress.get(acc[2] ?? "");
-      if (!watched) continue;
+      if (!watched || created.has(acc[0] ?? "")) continue; // the launch supply, not a surprise mint
       findings.push({
         rule: "token-mint",
         severity: watched.kind === "mint" ? "critical" : "high",
