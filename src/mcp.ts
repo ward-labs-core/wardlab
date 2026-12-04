@@ -2,7 +2,7 @@
 // Runs locally next to the agent (stdio) and calls your hosted Wardlab /v1/check API.
 //
 // Agent config example:
-//   { "command": "npx", "args": ["tsx", "/path/to/ward/src/mcp.ts"],
+//   { "command": "npx", "args": ["tsx", "/path/to/wardlab/src/mcp.ts"],
 //     "env": { "WARD_URL": "https://your-ward.example.com", "WARD_API_KEY": "…" } }
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";

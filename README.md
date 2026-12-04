@@ -12,7 +12,7 @@ Wardlab is the defense layer that moves at agent speed:
 
 Built for Solana's Request for Startups: *Security for the agentic age*.
 
-Website: https://wardlab.lol · X: [@wardsol](https://x.com/wardsol)
+Website: https://wardlab.lol · Code: https://github.com/ward-labs-core/wardlab · X: [@wardsol](https://x.com/wardsol)
 
 ---
 
@@ -110,7 +110,7 @@ Policy can also come from `ward.config.json` (a `kind: "agent"` entry). When the
   "mcpServers": {
     "ward": {
       "command": "npx",
-      "args": ["tsx", "/path/to/ward/src/mcp.ts"],
+      "args": ["tsx", "/path/to/wardlab/src/mcp.ts"],
       "env": { "WARD_URL": "https://your-ward.example.com", "WARD_API_KEY": "…" }
     }
   }

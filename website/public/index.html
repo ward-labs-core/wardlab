@@ -193,7 +193,7 @@
 <div style="text-align:center;max-width:760px;margin:0 auto 56px">
 <div class="eyebrow" style="margin-bottom:16px">Coverage</div>
 <h2 class="h2" style="margin:0 0 16px">What trips a ward</h2>
-<p class="lead" style="font-size:18px;margin:0">Ten rules across the pre-sign check and the 24/7 watchdog, each with a plain-English reason.</p>
+<p class="lead" style="font-size:18px;margin:0">Every detection rule is open source. <a href="https://github.com/ward-labs-core/wardlab" target="_blank" rel="noopener" class="cy">Read exactly what Wardlab looks for</a>.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));column-gap:56px;border-top:1px solid var(--line)">
 <div class="rule"><span>Program code swapped</span><span class="sev" style="color:var(--bad)">critical</span></div>
@@ -216,12 +216,12 @@
 <div class="eyebrow" style="margin-bottom:16px">Developers</div>
 <h2 class="h2" style="margin:0 0 20px">One tool call before every signature</h2>
 <p class="lead" style="font-size:18px;margin:0 0 32px">Add Wardlab to your agent as an MCP server and it asks before it signs. Not using MCP? It's a single HTTP endpoint.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn b-cy" href="#access">Get an API key</a><a class="btn b-out" href="/firewall">Try the live demo</a></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn b-cy" href="#access">Get an API key</a><a class="btn b-out" href="https://github.com/ward-labs-core/wardlab" target="_blank" rel="noopener">View on GitHub</a></div>
 </div>
 <pre class="code rev"><span class="c">// mcp.json</span>
 <span class="k2">"ward"</span>: {
   <span class="k2">"command"</span>: <span class="s">"npx"</span>,
-  <span class="k2">"args"</span>: [<span class="s">"tsx"</span>, <span class="s">"ward/src/mcp.ts"</span>],
+  <span class="k2">"args"</span>: [<span class="s">"tsx"</span>, <span class="s">"wardlab/src/mcp.ts"</span>],
   <span class="k2">"env"</span>: { <span class="k2">"WARD_API_KEY"</span>: <span class="s">"sk_..."</span> }
 }
 
@@ -272,7 +272,7 @@ ward_check_transaction(wallet, tx)
 <div class="wrap">
 <span class="brand" style="font-size:18px"><svg width="20" height="20" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 L100 24 V58 C100 84 83 101 60 110 C37 101 20 84 20 58 V24 Z" fill="none" stroke="#5EE6FF" stroke-width="10" stroke-linejoin="round"/><circle cx="60" cy="52" r="11" fill="#EAF6FA"/><path d="M54.5 57 L50 82 H70 L65.5 57 Z" fill="#EAF6FA"/></svg>Wardlab</span>
 <span>© 2026 Wardlab. Independent, not affiliated with or endorsed by the Solana Foundation.</span>
-<span style="display:flex;gap:24px"><a href="https://x.com/wardsol" target="_blank" rel="noopener">X @wardsol</a></span>
+<span style="display:flex;gap:24px"><a href="https://x.com/wardsol" target="_blank" rel="noopener">X @wardsol</a><a href="https://github.com/ward-labs-core/wardlab" target="_blank" rel="noopener">GitHub</a></span>
 </div>
 </footer>
 </div>
