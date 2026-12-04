@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wardlab: a pre-sign firewall for Solana agents and the keys they hold</title>
-<meta name="description" content="Wardlab checks every transaction your AI agents try to sign, watches your treasury, programs and mint around the clock, traces stolen funds and grades your keys for the quantum era.">
+<meta name="description" content="Wardlab checks every transaction your AI agents try to sign, watches your Solana stack around the clock, traces stolen funds, and maps which keys a quantum computer could break before Solana goes post-quantum.">
 <meta name="theme-color" content="#0B1220">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,13 +12,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wardlab">
 <meta property="og:title" content="Wardlab: no signature without a second look">
-<meta property="og:description" content="A pre-sign firewall, 24/7 watchdog, fund tracer and quantum audit for Solana teams and their AI agents.">
+<meta property="og:description" content="A pre-sign firewall, 24/7 watchdog, fund tracer and post-quantum key audit for Solana teams and their AI agents.">
 <meta property="og:url" content="https://wardlab.lol/">
 <meta property="og:image" content="https://wardlab.lol/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wardsol">
 <meta name="twitter:title" content="Wardlab: no signature without a second look">
-<meta name="twitter:description" content="A pre-sign firewall, 24/7 watchdog, fund tracer and quantum audit for Solana teams and their AI agents.">
+<meta name="twitter:description" content="A pre-sign firewall, 24/7 watchdog, fund tracer and post-quantum key audit for Solana teams and their AI agents.">
 <meta name="twitter:image" content="https://wardlab.lol/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,14 @@
 .stream-row.fresh{background:rgba(94,230,255,.06);animation:inA .5s ease-out}
 .vb{justify-self:end;font-weight:600}
 .vb-safe{color:var(--ok)}.vb-risky{color:var(--warn)}.vb-blocked{color:#fff;background:var(--bad);border-radius:5px;padding:1px 7px}
+.pq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;max-width:640px;border-top:1px solid var(--line)}
+.pq>*{padding:16px 18px 0 0;text-decoration:none;color:inherit}
+.pq>*+*{padding-left:18px;border-left:1px solid var(--line)}
+.pq b{display:block;font:600 12px var(--mono);letter-spacing:.1em;color:var(--cy);margin-bottom:6px}
+.pq span{display:block;font-size:14px;line-height:1.45;color:var(--mu)}
+.pq a:hover span{color:var(--tx)}
+.pq span span{display:inline}
+@media (max-width:620px){.pq{grid-template-columns:1fr}.pq>*+*{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:14px}}
 .why{position:absolute;right:-24px;bottom:-40px;width:270px;background:var(--s2);border:1px solid var(--line2);border-radius:14px;padding:16px 18px;box-shadow:0 24px 50px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
 .pc{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:12px 12px 28px;text-decoration:none;color:inherit;display:block;transition:border-color .2s}
 .pc:hover{border-color:var(--line2)}
@@ -66,12 +74,17 @@
 
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px;padding-top:76px">
 <div style="flex:1.4 1 540px;min-width:0">
-<a class="pill" href="/quantum" style="margin-bottom:28px"><span class="dot"></span>New: free quantum key audit <span aria-hidden="true">→</span></a>
+<a class="pill" href="/quantum" style="margin-bottom:28px"><span class="dot"></span>Solana goes post-quantum: target 31 Mar 2027 <span aria-hidden="true">→</span></a>
 <h1 class="h1" style="margin:0 0 28px">Your agent holds the keys. <span class="cy">Wardlab</span> holds the line.</h1>
-<p class="lead" style="margin:0 0 36px;max-width:540px">Wardlab checks every transaction your AI agents try to sign, watches your treasury, programs and mint around the clock, traces stolen funds hop by hop, and grades which keys a quantum computer could one day break.</p>
+<p class="lead" style="margin:0 0 36px;max-width:560px">Wardlab checks every transaction your AI agents try to sign, watches your stack around the clock and traces stolen funds. And before Solana goes post-quantum, it shows which of your keys a quantum computer could one day break, and what each one controls.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap">
 <a class="btn b-cy" href="/firewall">Try to fool the firewall <span aria-hidden="true">→</span></a>
-<a class="btn b-out" href="/quantum">Audit a wallet, free</a>
+<a class="btn b-out" href="/quantum">Audit your keys for quantum</a>
+</div>
+<div class="pq" aria-label="Post-quantum timeline">
+<div><b>TODAY</b><span>Solana is safe against every known attack</span></div>
+<div><b>31 MAR 2027</b><span>Solana's target for post-quantum recovery keys</span></div>
+<a href="/quantum"><b>RIGHT NOW</b><span>See what each of your keys controls, free <span class="cy">→</span></span></a>
 </div>
 </div>
 <div style="flex:1 1 380px;min-width:0;display:flex;justify-content:center">
